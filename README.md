@@ -42,3 +42,12 @@ Rust is the initial implementation language for infrastructure code. Adopt Atto 
 ## Getting started and contributing
 
 Clone this repository to review the design. Build and test commands will be documented when implementation exists. Do not claim production readiness without qualification. Follow organization governance, submit changes through pull requests and identify AI model/flavor in AI-assisted commits and PR metadata. Licensing must be established explicitly before distribution.
+
+## Mandatory implementation gates
+
+- Define versioned contracts, explicit failure assumptions and compatibility before implementation.
+- Atto execution is fully AOT; no interpreter fallback. JIT is limited to optimization and instrumentation. Static and dynamic linking and dispatch are permitted.
+- Enforce deterministic reclamation, bounded memory and cancellation cleanup; qualify single-threaded and multithreaded execution where applicable.
+- Pin and review dependencies, use least-privilege CI, prohibit secret leakage and require reproducible negative tests.
+- Enforce the Python blacklist in CI, including tracked source and build dependencies; documentation alone is not enforcement.
+- Record AI model/flavor in commits and PR metadata. Require reviewed changes and explicit evidence before release.
